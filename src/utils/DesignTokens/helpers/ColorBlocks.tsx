@@ -29,7 +29,7 @@ export const ColorBlock = ({ name, color }) => (
 );
 
 export const ColorBlocks = () => {
-  const theme = useDts();
+  const { colors } = useDts();
 
   return (
     <div
@@ -40,37 +40,43 @@ export const ColorBlocks = () => {
         width: '100%'
       }}
     >
-      {Object.keys(theme.colors!).map(key => (
-        <div
-          key={key}
-          style={{
-            marginBottom: 20
-          }}
-        >
-          <h3 style={{ fontWeight: 500 }}>
-            {key}
-            <br />
-            <small>
-              <code>colors.{key}</code>
-            </small>
-          </h3>
-          <div
-            style={{
-              display: 'grid',
-              gap: 12,
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))'
-            }}
-          >
-            {Object.keys(theme.colors![key]).map(color => (
-              <ColorBlock
-                key={`--${key}-${color}`}
-                name={`--${key}-${color}`}
-                color={theme.colors![key][color]}
-              />
-            ))}
-          </div>
-        </div>
-      ))}
+      {colors ? (
+        <>
+          {Object.keys(colors).map(key => (
+            <div
+              key={key}
+              style={{
+                marginBottom: 20
+              }}
+            >
+              <h3 style={{ fontWeight: 500, margin: 0 }}>
+                {key}
+                <br />
+                <small>
+                  <code>colors.{key}</code>
+                </small>
+              </h3>
+              <div
+                style={{
+                  display: 'grid',
+                  gap: 12,
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(auto, 300px))'
+                }}
+              >
+                {Object.keys(colors[key]).map(color => (
+                  <ColorBlock
+                    key={`--${key}-${color}`}
+                    name={`--${key}-${color}`}
+                    color={colors[key][color]}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </>
+      ) : (
+        <p>⚠️ No colors defined</p>
+      )}
     </div>
   );
 };
