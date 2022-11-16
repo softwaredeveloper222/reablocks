@@ -1,9 +1,9 @@
-import { DesignTokens } from '../types';
+import { DesignTokens, Colors } from '../types';
 
 /**
  * Inspired by https://www.radix-ui.com/docs/colors/palette-composition/the-scales
  */
-export const lightThemeColors = {
+export const lightThemeColors: Colors = {
   red: {
     '100': '#fffcfc',
     '200': '#fff8f8',
