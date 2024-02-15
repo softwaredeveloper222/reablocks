@@ -69,6 +69,11 @@ export interface CalendarProps {
   dateFormat?: string;
 
   /**
+   * Whether to display day of week labels
+   */
+  enableDayOfWeek?: boolean;
+
+  /**
    * Whether to animate the calendar.
    */
   animated?: boolean;
