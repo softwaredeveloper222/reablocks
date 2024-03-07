@@ -10,10 +10,10 @@ const baseTheme: TooltipTheme = {
 
 export const lightTooltipTheme: TooltipTheme = {
   ...baseTheme,
-  base: [baseTheme.base, 'bg-slate-300 text-black'].join(' ')
+  base: [baseTheme.base, 'bg-neutral-300 text-black'].join(' ')
 };
 
 export const darkTooltipTheme: TooltipTheme = {
   ...baseTheme,
-  base: [baseTheme.base, 'bg-slate-800 text-white'].join(' ')
+  base: [baseTheme.base, 'bg-neutral-800 text-white'].join(' ')
 };
