@@ -1,11 +1,12 @@
-import { Input } from '../../../src/form/Input';
+import { Block } from '../../../src/layout/Block';
 import { Button } from '../../../src/elements/Button';
 import { Card } from '../../../src/layout/Card';
-import { Block } from '../../../src/layout/Block';
-import { useForm, Controller } from 'react-hook-form';
-import logo from '../../assets/reaviz.svg';
-import { motion } from 'framer-motion';
 import { Divider } from '../../../src/layout';
+import { Input } from '../../../src/form/Input';
+import { motion } from 'framer-motion';
+import { useForm, Controller } from 'react-hook-form';
+
+import logo from '../../assets/reaviz.svg';
 
 export const Register = () => {
   const {
@@ -21,10 +22,14 @@ export const Register = () => {
       className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm md:max-w-[600px]"
     >
       <Card className="w-full p-12">
-        <div className="flex flex-col items-center justify-center pt-2 mb-5">
-          <img src={logo} alt="Logo" className="h-11 w-auto mb-2" />
-          <h4 className="text-2xl font-sans font-bold mb-0">Register</h4>
-          <p className="text-base text-panel-secondary-content font-sans text-center">
+        <div className="flex flex-col pt-2 mb-5">
+          <div>
+            <img src={logo} alt="Logo" className="h-11 mb-2" />
+          </div>
+          <h4 className="text-2xl font-sans font-bold mb-0">
+            Welcome to Reablocks
+          </h4>
+          <p className="text-base text-panel-secondary-content font-sans">
             Welcome! Let's get started by creating your account. Please provide
             your email address and choose a secure password to begin accessing
             our platform's features.
@@ -42,7 +47,7 @@ export const Register = () => {
                 <Input
                   name="name"
                   disabled={isSubmitting}
-                  placeholder="John Doe"
+                  placeholder="Jon Doe"
                   value={value}
                   type="text"
                   onChange={onChange}
@@ -76,7 +81,7 @@ export const Register = () => {
                 <Input
                   name="password"
                   disabled={isSubmitting}
-                  placeholder="something secret"
+                  placeholder="enter password"
                   value={value}
                   type="password"
                   onChange={onChange}
@@ -87,13 +92,13 @@ export const Register = () => {
           </Block>
           <Block label="Confirm Password">
             <Controller
-              name="password"
+              name="confirmPassword"
               control={control}
               render={({ field: { value, onBlur, onChange } }) => (
                 <Input
-                  name="password"
+                  name="confirmPassword"
                   disabled={isSubmitting}
-                  placeholder="something secret"
+                  placeholder="re-enter password"
                   value={value}
                   type="password"
                   onChange={onChange}
@@ -107,27 +112,36 @@ export const Register = () => {
             fullWidth
             variant="filled"
             color="primary"
-            className="mt-5 mb-2 flex items-center gap-2 self-stretch !text-lg bg-button-gradient hover:bg-button-gradient-hover focus:bg-button-gradient-focus focus:outline-none transition-colors"
+            className="mt-5 mb-2 flex items-center gap-2 self-stretch !text-lg bg-button-gradient hover:bg-button-gradient-hover focus:bg-button-gradient-focus light:bg-none light:bg-primary light:hover:bg-none light:hover:bg-primary-hover light:focus:bg-primary-hover focus:outline-none transition-colors"
             disabled={isSubmitting}
           >
             {isSubmitting ? 'Signing up...' : 'Sign up →'}
           </Button>
-          <div className="mt-5 text-center text-sm text-panel-secondary-content">
+          <div className="mt-5 text-sm text-panel-secondary-content flex items-center justify-center gap-2">
             By signing in, you agree to our
-            <Button variant="text" color="primary">
+            <a
+              href="#"
+              className="text-primary hover:text-primary-hover text-lg"
+            >
               terms of service
-            </Button>
+            </a>
             and
-            <Button variant="text" color="primary">
+            <a
+              href="#"
+              className="text-primary hover:text-primary-hover text-lg"
+            >
               privacy policy
-            </Button>
+            </a>
           </div>
           <Divider className="mt-5 mb-5" variant="secondary" />
-          <div className="mt-5 text-center text-panel-secondary-content text-sm">
+          <div className="mt-5 text-panel-secondary-content text-sm flex items-center justify-center gap-2">
             Already have an account?
-            <Button variant="text" color="primary">
+            <a
+              href="#"
+              className="text-primary hover:text-primary-hover text-lg"
+            >
               Sign in
-            </Button>
+            </a>
           </div>
         </form>
       </Card>
