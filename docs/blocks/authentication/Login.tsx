@@ -1,10 +1,11 @@
-import { Input } from '../../../src/form/Input';
+import { Block } from '../../../src/layout/Block';
 import { Button } from '../../../src/elements/Button';
 import { Card } from '../../../src/layout/Card';
-import { Block } from '../../../src/layout/Block';
-import { useForm, Controller } from 'react-hook-form';
-import { motion } from 'framer-motion';
 import { Divider } from '../../../src/layout';
+import { Input } from '../../../src/form/Input';
+import { motion } from 'framer-motion';
+import { useForm, Controller } from 'react-hook-form';
+
 import logo from '../../assets/reaviz.svg';
 
 export const Login = () => {
@@ -21,10 +22,10 @@ export const Login = () => {
       className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm md:max-w-[600px]"
     >
       <Card className="w-full p-12">
-        <div className="flex flex-col items-center justify-center pt-2 mb-10">
+        <div className="flex flex-col items-center justify-center pt-2 mb-14">
           <img src={logo} alt="Logo" className="h-11 w-auto mb-2" />
           <h4 className="text-2xl font-sans font-bold mb-0">
-            Login or create an account
+            Log In or create account
           </h4>
           <span className="text-base text-panel-secondary-content font-sans">
             Welcome to Reablocks, powered by Good Code
@@ -35,26 +36,22 @@ export const Login = () => {
             <Controller
               name="email"
               control={control}
-              render={({ field: { value, onBlur, onChange } }) => (
+              render={({ field }) => (
                 <Input
-                  name="email"
-                  disabled={isSubmitting}
-                  placeholder="user@goodcode.us"
-                  value={value}
+                  {...field}
                   type="email"
-                  onChange={onChange}
-                  onBlur={onBlur}
+                  placeholder="user@goodcode.us"
+                  disabled={isSubmitting}
                 />
               )}
             />
           </Block>
           <Button
             type="submit"
-            fullWidth
             variant="filled"
             color="primary"
             disabled={isSubmitting}
-            className="mt-7 flex items-center gap-2 self-stretch !text-lg bg-button-gradient hover:bg-button-gradient-hover focus:bg-button-gradient-focus focus:outline-none transition-colors"
+            className="mt-7 rounded-sm px-4 py-2 flex items-center gap-2 self-stretch !text-lg bg-button-gradient hover:bg-button-gradient-hover focus:bg-button-gradient-focus light:bg-none light:bg-primary light:hover:bg-none light:hover:bg-primary-hover light:focus:bg-primary-hover focus:outline-none transition-colors"
             startAdornment={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -75,12 +72,12 @@ export const Login = () => {
                 </defs>
               </svg>
             }
+            fullWidth
           >
             {isSubmitting ? 'Logging in...' : 'Login'}
           </Button>
-          <Divider className="mt-5 mb-5" variant="secondary" />
+          <Divider className="my-7" variant="secondary" />
           <Button
-            fullWidth
             variant="outline"
             startAdornment={
               <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16">
@@ -97,18 +94,25 @@ export const Login = () => {
                 </defs>
               </svg>
             }
+            fullWidth
           >
             Sign up with Google
           </Button>
-          <div className="mt-5 text-center text-panel-secondary-content text-sm">
+          <div className="mt-5 text-sm text-panel-secondary-content flex items-center justify-center gap-2">
             By signing in, you agree to our
-            <Button variant="text" color="primary">
+            <a
+              href="#"
+              className="text-primary hover:text-primary-hover text-lg"
+            >
               terms of service
-            </Button>
+            </a>
             and
-            <Button variant="text" color="primary">
+            <a
+              href="#"
+              className="text-primary hover:text-primary-hover text-lg"
+            >
               privacy policy
-            </Button>
+            </a>
           </div>
         </form>
       </Card>
